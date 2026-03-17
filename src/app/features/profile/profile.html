@@ -1,0 +1,248 @@
+<section class="bg-slate-100 min-h-screen p-6">
+  <!-- Cover -->
+
+  <div class="relative max-w-6xl mx-auto">
+    <div class="h-56 rounded-3xl bg-gradient-to-r from-slate-800 to-blue-400"></div>
+
+    <!-- Profile Card -->
+    <div class="bg-white rounded-3xl shadow p-6 -mt-20 relative">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <!-- User Info -->
+        <div class="flex items-center gap-4">
+          <img
+            [src]="userProfile.photo"
+            class="w-24 h-24 rounded-full border-4 border-white shadow"
+          />
+
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">{{ userProfile.name }}</h2>
+
+            <p class="text-slate-500">@{{ userProfile.username }}</p>
+
+            <span
+              class="inline-flex items-center gap-2 text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full mt-2"
+            >
+              Route Posts member
+            </span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-50 border border-gray-200 rounded-xl px-6 py-3 text-center">
+            <p class="text-xs text-slate-400">FOLLOWERS</p>
+            <p class="text-xl font-bold">{{ userProfile.followersCount }}</p>
+          </div>
+
+          <div class="bg-slate-50 border border-gray-200 rounded-xl px-6 py-3 text-center">
+            <p class="text-xs text-slate-400">FOLLOWING</p>
+            <p class="text-xl font-bold">{{ userProfile.followingCount }}</p>
+          </div>
+
+          <div class="bg-slate-50 border border-gray-200 rounded-xl px-6 py-3 text-center">
+            <p class="text-xs text-slate-400">BOOKMARKS</p>
+            <p class="text-xl font-bold">{{ userProfile.bookmarks }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="border border-gray-200 rounded-xl p-4 bg-slate-50">
+          <h3 class="font-semibold mb-3 text-slate-700">About</h3>
+
+          <p class="flex items-center gap-2 text-slate-600 text-sm">
+            <i class="fa-regular fa-envelope"></i>
+            {{ userProfile.email }}
+          </p>
+
+          <p class="flex items-center gap-2 text-slate-600 text-sm mt-2">
+            <i class="fa-regular fa-user"></i>
+            Active on Route Posts
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="border border-gray-200 rounded-xl p-4 bg-slate-50 flex justify-between">
+            <span class="text-slate-500 text-sm">MY POSTS</span>
+            <span class="font-bold">1</span>
+          </div>
+
+          <div class="border border-gray-200 rounded-xl p-4 bg-slate-50 flex justify-between">
+            <span class="text-slate-500 text-sm">SAVED POSTS</span>
+            <span class="font-bold">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto mt-6">
+    <div class="bg-white rounded-xl shadow p-3 flex items-center gap-3 w-fit">
+      <button
+        class="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-50 text-blue-600 font-medium"
+      >
+        <i class="fa-regular fa-file-lines"></i>
+        My Posts
+      </button>
+
+      <button
+        class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-slate-100 text-slate-600"
+      >
+        <i class="fa-regular fa-bookmark"></i>
+        Saved
+      </button>
+    </div>
+  </div>
+  @for (post of userPosts; track post._id) {
+    <div
+      class="bg-white rounded-[16px] my-3 shadow-sm border border-slate-200 p-4 font-sans container"
+    >
+      <!-- user details  -->
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <img
+            [src]="post.user.photo"
+            [alt]="post.user.photo"
+            class="size-10 rounded-full object-cover shrink-0 bg-slate-100 border border-slate-50"
+          />
+
+          <div>
+            <span
+              class="text-[15px] font-bold text-slate-900 leading-tight hover:underline cursor-pointer"
+              >{{ post.user.name }}</span
+            >
+            <div class="flex items-center text-[13px] text-slate-500 mt-0.5 gap-1">
+              <span class="hover:underline cursor-pointer">@{{ post.user.name }}</span>
+              <span>&middot;</span>
+              <span class="hover:underline cursor-pointer">{{ post.createdAt }}</span>
+              <span>&middot;</span>
+
+              <div
+                class="p-0 w-fit items-center bg-neutral-secondary-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+              >
+                <select
+                  class="border-none bg-transparent cursor-pointer ring-0 py-0 px-3 text-xs appearance-none bg-transparent pr-6"
+                >
+                  <option [selected]="post.privacy === 'public'" value="public">public</option>
+                  @if (post.user._id === userId) {
+                    <option [selected]="post.privacy === 'following'" value="following">
+                      followers
+                    </option>
+                    <option [selected]="post.privacy === 'only_me'" value="only_me">only me</option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button
+            id="dropdownMenuIconButton"
+            data-dropdown-toggle="dropdownDots"
+            class="text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none"
+            type="button"
+          >
+            <svg
+              class="w-6 h-6"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="3"
+                d="M12 6h.01M12 12h.01M12 18h.01"
+              />
+            </svg>
+          </button>
+
+          <!-- Dropdown menu -->
+          <div
+            id="dropdownDot"
+            class="z-30 hidden group-hover:block absolute bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+          >
+            <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownMenuIconButton">
+              <li>
+                <button
+                  class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                >
+                  Save Post
+                </button>
+                @if (post.user._id === userId) {
+                  <button
+                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                  >
+                    Edit post
+                  </button>
+                  <button
+                    (click)="DeletePost(post._id)"
+                    class="inline-flex text-red-700 items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                  >
+                    Delete post
+                  </button>
+                }
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- post content  -->
+      <div class="text-[15px] text-slate-900 mb-4">
+        <p>{{ post.body }}</p>
+        @if (post.image) {
+          <img [src]="post.image" class="w-full max-h-90 object-cover rounded shadow mt-2" alt="" />
+        }
+      </div>
+
+      <!-- like share comments  counts & view details -->
+      <div class="flex items-center justify-between text-[13px] text-slate-500 mb-3 px-1">
+        <div class="flex items-center gap-1.5 cursor-pointer hover:underline">
+          <div
+            class="w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xs"
+          >
+            <i class="fa-solid fa-thumbs-up"></i>
+          </div>
+          <span>{{ post.likesCount }}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="cursor-pointer hover:underline">{{ post.sharesCount }}</span>
+          <span class="cursor-pointer hover:underline">{{ post.commentsCount }}</span>
+        </div>
+      </div>
+
+      <hr class="border-t border-slate-200 mb-1" />
+
+      <!-- buttons like - comment - share -->
+      <div class="flex items-center justify-between px-1 py-1">
+        <button
+          class="flex-1 cursor-pointer flex items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+        >
+          <i class="fa-regular fa-thumbs-up text-lg"></i>
+          Like
+        </button>
+        <button
+          #comment
+          class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+        >
+          <i class="fa-regular fa-message text-lg"></i>
+          Comment
+        </button>
+        <button
+          class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+        >
+          <i class="fa-solid fa-share text-lg"></i>
+          Share
+        </button>
+      </div>
+      @defer (on interaction(comment)) {
+        <app-comment [postId]="post._id"></app-comment>
+      }
+    </div>
+  }
+</section>

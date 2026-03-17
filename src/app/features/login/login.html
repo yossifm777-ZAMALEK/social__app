@@ -1,0 +1,112 @@
+<div class="min-h-full flex items-center justify-center p-40">
+  <div class="w-full max-w-md bg-[#f4f6f9] rounded-3xl shadow-2xl p-8">
+    <!-- Tabs -->
+    <app-navbar-auth></app-navbar-auth>
+
+    <h2 class="text-2xl font-bold text-mainColor mb-1">Log in to Route Posts</h2>
+    <p class="text-gray-500 text-sm mb-6">Log in and continue your social journey.</p>
+
+    <form [formGroup]="logInForm" (ngSubmit)="submit()" class="space-y-4">
+      <!-- Email -->
+
+      <div class="relative">
+        <input
+          type="email"
+          id="email"
+          formControlName="login"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+          placeholder=" "
+        />
+        <label
+          for="login"
+          class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-[#f4f6f9] r px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1"
+        >
+          <span class="me-2"><i class="fa-solid fa-user text-inherit"></i></span>username or email
+        </label>
+      </div>
+
+      @if (logInForm.get('login')?.invalid && logInForm.get('login')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+          role="alert"
+        >
+          <span class="sr-only">Danger</span>
+          <div>
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+              @if (logInForm.get('login')?.hasError('required')) {
+                <li>username or email is required.</li>
+              }
+              @if (logInForm.get('login')?.hasError('minlength')) {
+                <li>Name must be at least 3 characters</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
+      <!-- Password -->
+
+      <div class="relative">
+        <input
+          #pass
+          type="password"
+          id="password"
+          formControlName="password"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+          placeholder=" "
+        />
+        <label
+          for="password"
+          class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-[#f4f6f9] r px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1"
+        >
+          <span class="me-2"><i class="fa-solid fa-key"></i></span> password
+        </label>
+        <span
+          (click)="showPass(pass)"
+          class="absolute inset-y-0 inset-e-3 flex items-center cursor-pointer"
+        >
+          <i
+            [class]="pass.type === 'password' ? 'fa-eye-slash' : 'fa-eye'"
+            class="fa-solid text-gray-500"
+          ></i>
+        </span>
+      </div>
+
+      @if (logInForm.get('password')?.invalid && logInForm.get('password')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+          role="alert"
+        >
+          <span class="sr-only">Danger</span>
+          <div>
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+              @if (logInForm.get('password')?.hasError('required')) {
+                <li>Password is required.</li>
+              }
+              @if (logInForm.get('password')?.hasError('pattern')) {
+                <li>
+                  Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="w-full bg-mainColor hover:bg-blue-800 text-white py-3 rounded-2xl font-semibold transition shadow-md"
+      >
+        Log in
+        @if (loading) {
+          <i class="fas fa-spinner animate-spin"></i>
+        }
+      </button>
+
+      <a class="text-mainColor text-sm font-extralight ms-27" routerLink="/forget"
+        >Forgot Password?</a
+      >
+      <p class="text-center text-red-800 p-2">{{ msgError }}</p>
+    </form>
+  </div>
+</div>

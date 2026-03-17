@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+@utility
+ container{
+    margin-inline:auto ;
+}
+@theme{
+    --color-mainColor:#00298D;
+--color-secondColor:#F0F2F5
+}
+body{
+    background-color: var(--color-secondColor);
+    font-family: "Days One", sans-serif;
+}

@@ -1,0 +1,129 @@
+<section class="border border-slate-200 rounded-[16px] p-4 bg-white" aria-label="Comments">
+  <div class="flex items-center gap-2 mb-2">
+    <h3 class="font-bold text-[15px] text-slate-900">Comments</h3>
+    <span class="bg-blue-100 text-blue-600 text-[12px] font-bold px-2 py-0.5 rounded-full">{{
+      dataComments.length
+    }}</span>
+  </div>
+  <!-- comment details  -->
+  @for (data of dataComments; track data._id) {
+    <div class="flex gap-2 mb-4 group">
+      <img
+        [src]="data.commentCreator.photo"
+        [alt]="data.commentCreator.name"
+        class="w-8 h-8 rounded-full object-cover shrink-0 mt-1 bg-slate-100 border border-slate-50"
+      />
+
+      <div class="flex-1 flex flex-col items-start min-w-0">
+        <div class="bg-slate-100 rounded-2xl rounded-tl-none px-3.5 py-2.5 max-w-full">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span class="text-[13px] font-bold text-slate-900 hover:underline cursor-pointer">{{
+              data.commentCreator.name
+            }}</span>
+          </div>
+
+          <div class="flex items-center gap-1 text-[12px] text-slate-500 mb-1">
+            <span>@{{ data.commentCreator.username }}</span>
+            <span>&middot;</span>
+            <span>{{ data.createdAt }}</span>
+          </div>
+
+          <p class="text-[14px] text-slate-800 wrap-break-word">
+            {{ data.content }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 mt-1 ml-2 text-[12px] text-slate-500 font-semibold">
+          <span class="cursor-pointer hover:underline">{{ data.createdAt }}</span>
+          <button class="cursor-pointer hover:underline">Like ({{ data.likes.length }})</button>
+          <button class="cursor-pointer hover:underline">Reply {{ data.repliesCount }}</button>
+          <div
+            class="flex items-center gap-3 mt-1 ml-2 text-[12px] text-slate-500 font-semibold relative group"
+          >
+            <!-- button -->
+            @if (data.commentCreator._id === userId) {
+              <button
+                class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-400"
+              >
+                <i class="fa-solid fa-ellipsis"></i>
+              </button>
+            }
+
+            <!-- Dropdown -->
+            @if (data.commentCreator._id === userId) {
+              <div
+                class="hidden group-hover:block absolute right-0 top-6 bg-white border border-slate-200 rounded-lg shadow-lg w-40 z-50"
+              >
+                <ul class="p-2 text-sm text-slate-700 font-medium">
+                  <button class="w-full text-left p-2 hover:bg-slate-100 rounded">
+                    Edit comment
+                  </button>
+
+                  <button
+                    (click)="deleteComment(data._id)"
+                    class="w-full text-left p-2 text-red-600 hover:bg-slate-100 rounded"
+                  >
+                    Delete comment
+                  </button>
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Create Comments  -->
+  <form #form2 (submit)="submitForm($event, form2)" class="flex gap-2 mt-4">
+    <img
+      src="https://i.pravatar.cc/150?img=11"
+      alt="Ahmed Menisy"
+      class="w-8 h-8 rounded-full object-cover shrink-0 mt-1 bg-slate-100 border border-slate-50"
+    />
+
+    <div
+      class="flex-1 bg-slate-100 border border-transparent focus-within:border-blue-300 focus-within:ring-4 focus-within:ring-blue-50 focus-within:bg-white transition-all rounded-[20px] p-2 flex flex-col"
+    >
+      <textarea
+        [formControl]="textContent"
+        class="w-full bg-transparent border-none text-[14px] text-slate-800 placeholder-slate-500 resize-none outline-none px-2 pt-1 pb-3 min-h-[60px]"
+        placeholder="Comment as ..."
+      ></textarea>
+
+      @if (imgUrl) {
+        <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 mb-3">
+          <button
+            type="button"
+            (click)="removeImage()"
+            class="absolute top-2 right-2 bg-black/60 hover:bg-black/80 text-white w-7 h-7 rounded-full flex items-center justify-center"
+          >
+            ✕
+          </button>
+
+          <img [src]="imgUrl" class="w-full max-h-[250px] object-cover" alt="preview" />
+        </div>
+      }
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-1">
+          <input (change)="selectImage($event)" type="file" id="commentFile" class="hidden" />
+          <label
+            for="commentFile"
+            class="flex cursor-pointer items-center gap-2 text-slate-600 hover:bg-slate-50 px-2 py-1.5 rounded-lg transition-colors group"
+          >
+            <i
+              class="fa-regular fa-image text-[#22c55e] text-[1.1rem] group-hover:scale-110 transition-transform"
+            ></i>
+            <span class="text-[14px] font-semibold text-slate-600">Photo/video</span>
+          </label>
+        </div>
+
+        <button
+          class="w-8 cursor-pointer h-8 rounded-full bg-blue-400 hover:bg-blue-500 text-white flex items-center justify-center transition-colors"
+        >
+          <i class="fa-solid fa-paper-plane text-[13px] ms-1 mt-.5"></i>
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
